@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In</title>
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+
+<body class="center">
+
+<div class="container">
+    <!-- REMOVE TOP PADDING FROM CARD -->
+    <div class="card" style="padding-top:10px;">
+
+        <!-- ICON -->
+        <div style="text-align:center;margin:0;padding:0;">
+            <span class="material-icons"
+                  style="font-size:56px;color:#7cb342;display:block;line-height:1;">
+                account_circle
+            </span>
+        </div>
+
+        <!-- TITLE -->
+        <h2 style="margin:4px 0 6px 0; padding:0; text-align:center;">
+            Welcome Back
+        </h2>
+
+        <!-- NAME -->
+        <div class="input-group" style="margin-top:4px;">
+            <span class="material-icons input-icon">person</span>
+            <input id="name" placeholder="Your Name">
+        </div>
+
+        <!-- EMAIL -->
+        <div class="input-group" style="margin-top:6px;">
+            <span class="material-icons input-icon">email</span>
+            <input id="email" type="email" placeholder="Email Address">
+        </div>
+
+        <!-- BUTTON -->
+        <button onclick="login()" style="margin-top:12px;">
+            <span class="material-icons"
+                  style="vertical-align:middle;margin-right:6px;">
+                login
+            </span>
+            Sign In
+        </button>
+
+    </div>
+</div>
+
+<script>
+function login(){
+    localStorage.setItem("user", JSON.stringify({
+        name: name.value,
+        email: email.value
+    }));
+    location.href = "home.html";
+}
+</script>
+
+</body>
+</html>

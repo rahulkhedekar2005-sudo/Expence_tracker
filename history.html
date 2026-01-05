@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History</title>
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/nav.css">
+</head>
+
+<body>
+
+<div class="container">
+    <div class="page-header">
+        <span class="material-icons">history</span>
+        <h2>Expense History</h2>
+    </div>
+
+    <div id="historyList"></div>
+
+    <!-- ACTION BUTTONS -->
+    <div style="margin-top:20px; display:flex; gap:10px;">
+        <button onclick="deleteRecent()" style="flex:1;background:#ff7043;">
+            Delete Recent
+        </button>
+        <button onclick="clearHistory()" style="flex:1;">
+            Clear All
+        </button>
+    </div>
+</div>
+
+<nav class="bottom-nav">
+    <a href="profile.html"><span class="material-icons">person</span></a>
+    <a href="home.html"><span class="material-icons">home</span></a>
+    <a href="analysis.html"><span class="material-icons">insights</span></a>
+    <a class="active" href="history.html"><span class="material-icons">history</span></a>
+</nav>
+
+<script>
+let list = document.getElementById("historyList");
+let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+function renderHistory(){
+    list.innerHTML = "";
+
+    if(expenses.length === 0){
+        list.innerHTML = "<p>No expenses yet</p>";
+        return;
+    }
+
+    let lastMonth = "";
+
+    /* ✅ KEEP ENTRY ORDER + SEPARATE MONTHS */
+    expenses.forEach(e => {
+        const dateObj = new Date(e.date);
+        const monthKey = dateObj.getFullYear() + "-" + dateObj.getMonth();
+        const monthTitle = dateObj.toLocaleString(undefined,{
+            month:'long', year:'numeric'
+        });
+
+        /* ADD MONTH HEADER WHEN MONTH CHANGES */
+        if(monthKey !== lastMonth){
+            list.innerHTML += `
+                <div class="month-group">
+                    <div class="month-title">${monthTitle}</div>
+                </div>
+            `;
+            lastMonth = monthKey;
+        }
+
+        const day = dateObj.toLocaleDateString(undefined,{
+            day:'numeric', month:'short'
+        });
+
+        list.innerHTML += `
+            <div class="history-entry">
+                <div class="note">
+                    <strong>₹ ${e.amount}</strong><br>
+                    <small>${e.note || ''}</small>
+                </div>
+                <div class="date">${day}</div>
+            </div>
+        `;
+    });
+}
+
+renderHistory();
+
+/* DELETE LAST ADDED ENTRY */
+function deleteRecent(){
+    if(expenses.length === 0) return;
+
+    if(confirm("Delete most recent expense?")){
+        expenses.pop();
+        localStorage.setItem("expenses", JSON.stringify(expenses));
+        renderHistory();
+    }
+}
+
+/* CLEAR ALL */
+function clearHistory(){
+    if(confirm("Clear all expense history?")){
+        localStorage.removeItem("expenses");
+        expenses = [];
+        renderHistory();
+    }
+}
+</script>
+
+</body>
+</html>
+

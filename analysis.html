@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analysis</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/nav.css">
+</head>
+
+<body>
+
+<div class="container">
+    <div class="page-header">
+        <span class="material-icons">insights</span>
+        <h2>Expense Analysis</h2>
+    </div>
+    <div class="card chart-card">
+        <div class="chart-header">
+            <div class="metrics">
+                <div class="metric">
+                    <span class="material-icons">account_balance_wallet</span>
+                    <strong id="total">₹0</strong>
+                    <div>Total</div>
+                </div>
+                <div class="metric">
+                    <span class="material-icons">trending_up</span>
+                    <strong id="highest">₹0</strong>
+                    <div>Highest</div>
+                </div>
+            </div>
+            <div class="select-group">
+                <span class="material-icons select-icon">date_range</span>
+                <select id="filter" onchange="drawChart()">
+                    <option value="month">Monthly</option>
+                    <option value="year">Yearly</option>
+                </select>
+            </div>
+        </div>
+        <canvas id="chart"></canvas>
+    </div>
+</div>
+
+<nav class="bottom-nav">
+    <a href="profile.html"><span class="material-icons">person</span></a>
+    <a href="home.html"><span class="material-icons">home</span></a>
+    <a class="active" href="analysis.html"><span class="material-icons">insights</span></a>
+    <a href="history.html"><span class="material-icons">history</span></a>
+</nav>
+
+<script src="js/analysis.js"></script>
+</body>
+</html>

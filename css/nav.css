@@ -1,0 +1,37 @@
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    background:#ffffff;
+    display:flex;
+    justify-content:space-around;
+    padding:12px 0;
+    box-shadow:0 -5px 15px rgba(0,0,0,0.08);
+    border-top:1px solid #c8e6c9;
+}
+
+.bottom-nav a{
+    color:#8bc34a;
+    font-size:28px;
+    padding:8px;
+    border-radius:0; /* ❌ NO CIRCLE */
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* ACTIVE ICON – NO BACKGROUND, NO DOT */
+.bottom-nav a.active{
+    color:#33691e;
+    background:none;
+    box-shadow:none;
+}
+
+/* ❌ REMOVE SMALL CIRCLE ABOVE ICON */
+.bottom-nav a.active::after{
+    display:none;
+}
+
+@media (max-width:420px){
+    .bottom-nav a{font-size:26px}
+}
